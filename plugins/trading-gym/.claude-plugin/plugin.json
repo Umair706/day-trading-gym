@@ -1,7 +1,7 @@
 {
   "name": "trading-gym",
-  "version": "0.2.0",
-  "description": "Learn day trading by practising on real past market days, with Claude as the coach. No real money, no signals.",
+  "version": "1.0.0",
+  "description": "Learn day trading by practising on hidden past market days in your browser, with Claude as your coach. No real money, no signals.",
   "author": { "name": "Umair706" },
   "license": "MIT"
 }

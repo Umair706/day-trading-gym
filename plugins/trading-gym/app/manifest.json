@@ -1,0 +1,9 @@
+{
+  "name": "Day Trading Gym",
+  "short_name": "Trading Gym",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f4f1",
+  "theme_color": "#11161d",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}

@@ -46,28 +46,28 @@ It's useful because it has a level, a reason and a limited risk. It doesn't show
 
 ## Do the popular strategies work?
 
-- **Opening range breakout:** an independent test covering 2015 to 2026 matched a 2023 paper on the Nasdaq before costs. Results on the other four indexes were lower. After costs, no market was clearly different from zero. That rule enters earlier than the lesson 2 rule, so it's related but not the same. [Source](https://kruegeralgorithms.com/en/research/opening-range-breakout-paper-replication)
+- **Opening range breakout:** an independent test covering 2015 to 2026 matched a 2023 paper on the Nasdaq before costs. Results on the other four indexes were lower. After costs, no market was clearly different from zero. That rule enters earlier than ours, so it's related but not the same. [Source](https://kruegeralgorithms.com/en/research/opening-range-breakout-paper-replication)
 - **Intraday momentum on SPY:** one replication matched the original paper, then found an 8.1% loss from September 2025 to August 2026. [Source](https://testedalpha.com/en/research/ssrn-4824172-spy-noise-area-intraday-momentum)
-- **Our own test:** the lesson 2 rule on 261 Bitcoin weekdays, December 2025 to November 2026 (259 trades):
+- **Our own test:** each setup from the course on 261 Bitcoin weekdays, December 2025 to November 2026, with a target of 2 times the risk. The likely range is in brackets.
 
-| Costs | Average per trade | Likely range |
-|---|---|---|
-| None | +0.072R | −0.072R to +0.216R |
-| 0.05% each way | −0.063R | −0.206R to +0.081R |
-| 0.10% each way | −0.198R | −0.341R to −0.054R |
+| Setup | Trades | No costs | 0.05% each way | 0.10% each way |
+|---|---|---|---|---|
+| Breakout | 259 | +0.08R (−0.06 to +0.22) | −0.06R (−0.20 to +0.09) | −0.19R (−0.34 to −0.05) |
+| Pullback | 177 | +0.11R (−0.07 to +0.30) | −0.10R (−0.28 to +0.08) | −0.31R (−0.50 to −0.13) |
+| Failed breakout | 198 | +0.07R (−0.11 to +0.25) | −0.17R (−0.35 to +0.01) | −0.41R (−0.60 to −0.22) |
 
-At the lower cost it isn't clearly different from zero. At the higher cost it's a loss. Lesson 2 repeats this test on your own download.
+None of them clearly made money, even without costs. At the higher cost, all three clearly lost. You can run this yourself in the Lab.
 
 ## Do the plan checks predict winning trades?
 
-No. I tried about 31,000 random plans on the same 261 days:
+No. I tried about 31,000 random plans on the same days:
 
 | Plans | Before costs | After costs at 0.05% each way |
 |---|---|---|
-| Passed every check | −0.03R (−0.08 to +0.03) | −0.15R (−0.20 to −0.10) |
-| Failed at least one | −0.02R (−0.04 to +0.00) | −0.24R (−0.27 to −0.21) |
+| Passed every check | −0.06R (−0.12 to +0.02) | −0.18R (−0.24 to −0.10) |
+| Missed at least one | −0.01R (−0.02 to +0.01) | −0.22R (−0.24 to −0.20) |
 
-Before costs there's no visible difference. After costs, plans that passed lost less, mostly because they avoid very close stops. The checks train tidy planning. They aren't an edge. The exact numbers depend on how the random plans are made, so [run or change the test yourself](plan_checks_test.py).
+Neither group made money, and the difference isn't clear. The checks train tidy planning and limited losses. They aren't an edge. The exact numbers depend on how the random plans are made, so [run or change the test yourself](plan_checks_test.js).
 
 ## Does practice with feedback help?
 

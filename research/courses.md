@@ -57,7 +57,8 @@ These are individual, unverified reviews.
 
 | Finding | Decision |
 |---|---|
-| Little scored practice | Drills come first, and every plan is checked |
-| Risk is often one module among many | Risk is lesson 1 |
-| Strategies shown without proof | Lesson 2 tests its own strategy after costs |
+| Little scored practice | Every lesson from the third one leads to a drill, and every plan is checked |
+| Risk is often one module among many | Risk is lesson 2, before any strategy |
+| Strategies shown without proof | The Lab tests every setup in the course after costs |
 | Costly add-ons | Everything here is free |
+| No results for all students | We don't have any either, and we say so |

@@ -6,7 +6,7 @@
     {
       "name": "trading-gym",
       "source": "./plugins/trading-gym",
-      "description": "Short lessons, replay drills on real past market days, and a coach that tracks your habits. No real money, no signals."
+      "description": "14 short lessons, instant drills on hidden past market days, a strategy tester, and Claude as your coach. No real money, no signals."
     }
   ]
 }
