@@ -1,0 +1,12 @@
+{
+  "name": "day-trading-gym",
+  "description": "A free day trading course you practise inside Claude",
+  "owner": { "name": "Umair706" },
+  "plugins": [
+    {
+      "name": "trading-gym",
+      "source": "./plugins/trading-gym",
+      "description": "Short lessons, replay drills on real past market days, and a coach that tracks your mistakes. No real money, no signals."
+    }
+  ]
+}
