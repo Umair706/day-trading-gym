@@ -1,69 +1,111 @@
-# Trading Gym
+# Day Trading Gym
 
-**I researched 13 paid trading courses, then built a free one you practise inside Claude.**
+**I built a free AI day trading course after researching more than 10 paid trading courses.**
 
-Trade real past market days with the date hidden. Claude coaches your decisions, and code keeps the score. No real money, no broker, no signals.
+You trade real past market days with the date hidden. Claude is your coach, and a small program keeps the score. No real money, no broker, no signals, and it isn't a trading bot.
+
+*I read public outlines and reviews of 13 courses. I didn't buy or take them. [See what I found](research/courses.md).*
+
+## What a drill looks like
+
+You see the start of a real day and choose: **long** (bet it rises), **short** (bet it falls), **wait** or **skip**. Then the day plays out.
 
 ```
- 1005.84 ·│···│···· range high
- 1004.68  █░│█░█░
- 1003.51 ██░██░█░
- 1002.35 █ ░█  │░│
- 1001.19 █      │░
- 1000.03 █·······░░ range low
-  998.86          ░
-  997.70          │
+ 1006.71                                         █
+ 1005.06                                         █
+ 1003.42 ··│···│·│·····························█·█· stop
+ 1001.77 █ ░ ░ █ ░                             █
+ 1000.12 █   │ │ ░               │     │     █ █
+  998.47 │     │ ░ │ █ █ ░     █ ░ ░ █ ░ │ █ █
+  996.83 ······│·░·█·█·│·░·░·█·█···│·│·░·░·█·│····· entry
+  995.18           │ │   │ ░ █
+  993.53                   │ │
 
-Time 10:20 New York. Price 998.35, below the opening range.
-Choose: long, short, wait or skip.
+RESULT: Stopped out at 11:15.
+  Trade -$100, costs -$14, total -$114
+
+DECISION: 5 of 5 plan checks passed
+  ✓ A candle had closed below the opening range
+  ✓ Target was 2.0 times the risk
+  ✓ Costs would take about 0.14R
 ```
+
+*Real output, shortened. R is the amount you planned to risk.*
+
+A tidy plan that still lost money. That's the point: you learn to judge your plan and your result separately.
 
 ## Start
 
-You need [Claude Code](https://code.claude.com/docs) and Python 3.9 or newer.
+You need a computer, [Python](https://www.python.org/downloads/) 3.9 or newer, and [Claude Code](https://code.claude.com/docs/en/quickstart). The course is free. Claude Code itself needs a paid Claude plan or an API account.
 
-```bash
-claude plugin marketplace add Umair706/day-trading-gym
-claude plugin install trading-gym@day-trading-gym
+**1.** Open Claude Code and paste:
+
+```
+/plugin install trading-gym --marketplace Umair706/day-trading-gym
 ```
 
-Then, inside Claude Code:
+**2.** Download a year of past prices:
 
-| Command | What it does |
+```
+/trading-gym:setup
+```
+
+**3.** Start learning:
+
+```
+/trading-gym:lesson 1
+```
+
+If Claude Code asks to run `gym.py`, that's the program that keeps score. You can choose the option that stops it asking again.
+
+<details>
+<summary><b>Something went wrong?</b></summary>
+
+- **"Plugin not found in any configured marketplace":** Claude Code doesn't know this repo yet. Paste the whole line from step 1, including `--marketplace` and what follows.
+- **The install line isn't accepted:** run `claude update` in your terminal, then try again.
+- **The `/trading-gym` commands don't appear:** type `/reload-plugins`, or restart Claude Code.
+- **Python isn't found on Windows:** install it from python.org, tick "Add python.exe to PATH", and open a new terminal.
+- **"Python has no time zone data" on Windows:** run `python -m pip install tzdata`.
+
+</details>
+
+## What's inside
+
+This is an early version: two lessons, plus as many drills as you like.
+
+| Type this | What you get |
 |---|---|
-| `/trading-gym:setup` | Downloads a year of past market days to your computer |
-| `/trading-gym:lesson 1` | Risk first: stops, position size and costs |
-| `/trading-gym:lesson 2` | One full strategy, and whether it really works |
-| `/trading-gym:drill` | Trade a hidden past day and get your decision judged |
-| `/trading-gym:progress` | Your results after costs and your most repeated mistake |
+| `/trading-gym:lesson 1` | Risk first: stops, position size, leverage and costs |
+| `/trading-gym:lesson 2` | One full strategy, and a real test of whether it works |
+| `/trading-gym:drill` | A hidden past day to trade, with your plan checked |
+| `/trading-gym:progress` | Your habits, your clean-plan streak and your results |
 
-## What makes it different
+## Does the strategy make money?
 
-- **You practise, not just watch.** Every drill is a real past day, played forward step by step.
-- **Your decision and your result are judged separately.** A lucky win can still be a bad trade.
-- **Code keeps the score, not AI.** Claude teaches. A small Python program works out every price, fill and result.
-- **It shows when a strategy fails.** Lesson 2 tests its own strategy on every day you downloaded, after costs and against a coin flip.
+Not in my test. On 261 past Bitcoin days, the lesson 2 strategy averaged a small gain before costs and a loss after them. You run the same test yourself in lesson 2.
 
-## The honest part
+I teach it because its clear rules are good for practice. In the paid course outlines I could read, I found no mention of a test like this.
 
-Most people who day trade lose money. In [one study](https://quantpedia.com/retail-day-trading-is-an-uphill-battle/), 97% of those who kept at it for more than 300 days did. This course can teach you to plan and review trades. It can't promise you'll make money, and nothing here is financial advice.
+## Will this make me a profitable trader?
 
-## The research
+I can't promise that. Most people who day trade lose money. In [one study in Brazil](https://quantpedia.com/retail-day-trading-is-an-uphill-battle/), 97% of those who kept going for more than 300 days did.
 
-I studied public course outlines, sales pages, reviews and court records. I didn't buy or take the courses, and nothing is copied from them. See [what each course teaches and what I could see](research/courses.md) and [the trader stories and evidence](research/evidence.md).
+This course helps you practise planning and reviewing trades without paying the market to learn. Passing every plan check doesn't predict a winning trade. [I tested that too](research/evidence.md#do-the-plan-checks-predict-winning-trades). Nothing here is financial advice.
 
 ## Good to know
 
-- This is an early test version with two lessons.
-- Drills use Bitcoin prices during US stock market hours, 9:30 to 16:00 New York. Stocks may behave differently.
-- Practice costs are set at 0.05% each way. Your real costs may be higher.
-- Prices come from [Binance Vision](https://data.binance.vision/) under CC BY-NC-SA 4.0, for non-commercial use. They're downloaded to your computer and aren't included in this repo.
-- Your trades are saved in `.trading-gym` in your home folder and never uploaded by this plugin. Claude sees what the drills print.
+- **Prices:** Bitcoin on weekdays, 9:30 to 16:00 New York time. Stocks may behave differently.
+- **Costs:** drills charge 0.05% each way. Yours may be higher.
+- **Privacy:** prices and trades are saved in `.trading-gym` in your home folder. Claude sees your answers and what the drills print.
+- **Hidden dates:** Claude is told not to look up the hidden day, but the file is on your computer.
+- **How it was made:** I used Claude to help research and build this. The sources are linked so you can check them.
 
-## Run the tests
+## Check my work
 
-```bash
-python3 -m unittest tests/test_gym.py
-```
+- [What the 13 courses cover, and how much I could see](research/courses.md)
+- [Trader stories, studies and tests](research/evidence.md)
+- [The program that sets prices and scores](plugins/trading-gym/engine/gym.py), and [its tests](tests/test_gym.py)
 
-Code and lessons: [MIT](LICENSE).
+Found a mistake? Please open an issue.
+
+Code and lessons are [MIT](LICENSE). Prices are downloaded from [Binance Vision](https://data.binance.vision/) under CC BY-NC-SA 4.0, for non-commercial use.

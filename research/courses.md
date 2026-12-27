@@ -10,9 +10,9 @@ Checked on 27 December 2026. I read public pages only. I didn't buy, take or dow
 | # | Course | Price seen | Outline | What it covers | Practice described | Source |
 |---|---|---|---|---|---|---|
 | 1 | SMB Capital, Foundation and DNA of Successful Trading | $5,000 (DNA) | Detailed | Stock selection, one good trade, playbook, risk, tape reading, psychology, trade review, sizing | Exercises, worksheets, daily trade log, group review | [Foundation outline](https://smbpowerpoints.s3.amazonaws.com/SMB%20Foundation.pdf), [DNA page](https://www.smbtraining.com/blog/dna) |
-| 2 | Humbled Trader Academy | $1,290 a year | Detailed (2021 review) | 17 units: basics, charts, risk, journal, scanning, five setups, psychology | Paper trading, unit quizzes, journal | [Review](https://stockalertsreviewed.com/humbled-trader-academy-review/) |
-| 3 | Warrior Trading, Warrior Pro | $2,997 to $3,997 | Partial | Basics, strategies and scaling, Trader Rehab, algo scalping, psychology | Simulator, live stream | [Comparison](https://daytradingz.com/trading-courses/), [review](https://daytradingtoolkit.com/reviews/warrior-trading-review) |
-| 4 | Bear Bull Traders | $199 a month | Partial | Opening range, VWAP, gap and go, options, swing, psychology | Chat room, simulator sold separately | [Plans](https://bearbulltraders-new.netlify.app/membership-levels), [review](https://www.moneycrashers.com/bear-bull-traders-review/) |
+| 2 | Humbled Trader Academy | $1,290 to $1,499 | Detailed (2021 review) | 17 units: basics, charts, risk, journal, scanning, five setups, psychology | Paper trading, unit quizzes, journal | [Review](https://stockalertsreviewed.com/humbled-trader-academy-review/), [price comparison](https://daytradingz.com/trading-courses/) |
+| 3 | Warrior Trading, Warrior Pro | $2,497 to $3,997 | Partial | Basics, strategies and scaling, Trader Rehab, algo scalping, psychology | Simulator, live stream | [Comparison](https://daytradingz.com/trading-courses/), [review](https://daytradingtoolkit.com/reviews/warrior-trading-review) |
+| 4 | Bear Bull Traders | $199 a month | Partial | Opening range, VWAP, gap and go, options, swing, psychology | Chat room, simulator sold separately | [Review](https://www.moneycrashers.com/bear-bull-traders-review/) |
 | 5 | Brooks Trading Course | $399 to $499 | Partial | Candles, market cycle, support and resistance, price patterns | None described | [Video list](https://www.brookstradingcourse.com/trade-price-action/), [prices](https://www.brookstradingcourse.com/buy-the-brooks-price-action-trading-course/) |
 | 6 | Investors Underground, Textbook and Tandem Trader | $997 and $1,497 | Partial | Chart patterns, short selling, money management, recorded live trades | Watching recorded trades, chat | [Review](https://daytradingtoolkit.com/reviews/investors-underground-review) |
 | 7 | Axia Futures, Footprint Edge | Not seen | Partial | Order flow, failed breaks, imbalances, news risk | Guided drill sessions, 30-day challenge | [Review](https://theforexgeek.com/axia-futures-the-footprint-edge-course/) |
@@ -25,7 +25,7 @@ Checked on 27 December 2026. I read public pages only. I didn't buy, take or dow
 | 14 | Online Trading Academy | Up to $50,000 | None | | | [FTC](https://www.ftc.gov/business-guidance/blog/2020/02/ftc-challenges-online-trading-academys-money-making-claims), [reviews](https://www.forexpeacearmy.com/forex-reviews/401/tradingacademy.com-forex-training) |
 | 15 | Simpler Trading | Not seen | None | | | [Trustpilot](https://ca.trustpilot.com/review/simplertrading.com) |
 
-I counted the 13 courses with a detailed or partial outline as "researched" in the README. Numbers 14 and 15 don't count.
+I counted the 13 courses with a detailed or partial outline as "researched" in the README. Numbers 14 and 15 don't count. Only two outlines were detailed. For several others I relied on reviews or the seller's own pages, and I couldn't confirm the price of the Udemy course.
 
 I also looked at three free programs: [TJR's Bootcamp](https://tjrstrategy.com/bootcamp/), the [2022 ICT mentorship](https://ictmentorship.com/ict-mentorships/2022/) and Topstep's training camp.
 
@@ -53,11 +53,11 @@ These are individual, unverified reviews.
 - **Online Trading Academy:** the FTC said a 2018 company survey found 66% of respondents made no money. [Source](https://www.ftc.gov/business-guidance/blog/2020/02/ftc-challenges-online-trading-academys-money-making-claims)
 - **Warrior Trading:** the FTC's complaint said 74% of simulator accounts lost money from November 2020 to March 2021. [Source](https://www.ftc.gov/system/files/ftc_gov/pdf/2023198WarriorTradingComplaint_0.pdf). The case settled for $3 million in 2022.
 
-## What this changed in Trading Gym
+## What this changed in Day Trading Gym
 
 | Finding | Decision |
 |---|---|
-| Little scored practice | Drills come first, and every decision is checked |
+| Little scored practice | Drills come first, and every plan is checked |
 | Risk is often one module among many | Risk is lesson 1 |
 | Strategies shown without proof | Lesson 2 tests its own strategy after costs |
 | Costly add-ons | Everything here is free |
