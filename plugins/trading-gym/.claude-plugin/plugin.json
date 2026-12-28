@@ -1,7 +1,11 @@
 {
   "name": "trading-gym",
-  "version": "1.0.0",
-  "description": "Learn day trading by practising on hidden past market days in your browser, with Claude as your coach. No real money, no signals.",
-  "author": { "name": "Umair706" },
-  "license": "MIT"
+  "displayName": "Day Trading Gym",
+  "version": "1.0.1",
+  "description": "Learn day trading for free: 14 short beginner lessons and a trading simulator that replays hidden past market days in your browser, with Claude as your coach. No real money, no signals.",
+  "author": { "name": "Umair706", "url": "https://github.com/Umair706" },
+  "homepage": "https://umair706.github.io/day-trading-gym/",
+  "repository": "https://github.com/Umair706/day-trading-gym",
+  "license": "MIT",
+  "keywords": ["day-trading", "trading", "trading-course", "learn-trading", "trading-simulator", "paper-trading", "trading-education", "risk-management", "trading-psychology", "coach"]
 }

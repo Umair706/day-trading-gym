@@ -1,12 +1,13 @@
 {
   "name": "day-trading-gym",
-  "description": "A free day trading course you practise inside Claude",
+  "description": "A free day trading course for beginners, with a practice simulator and Claude as your coach",
   "owner": { "name": "Umair706" },
   "plugins": [
     {
       "name": "trading-gym",
       "source": "./plugins/trading-gym",
-      "description": "14 short lessons, instant drills on hidden past market days, a strategy tester, and Claude as your coach. No real money, no signals."
+      "description": "Learn day trading for free: 14 short beginner lessons, a simulator that replays hidden past market days, a strategy tester, and Claude as your coach. No real money, no signals.",
+      "category": "education"
     }
   ]
 }

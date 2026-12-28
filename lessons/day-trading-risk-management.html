@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Day trading risk management: stops, R and win rate | Day Trading Gym</title>
+<meta name="description" content="How to choose a stop, measure risk in R, and see why winning often isn't enough. A free lesson with worked numbers.">
+<link rel="canonical" href="https://umair706.github.io/day-trading-gym/lessons/day-trading-risk-management.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Day Trading Gym">
+<meta property="og:title" content="Day trading risk management: stops, R and win rate | Day Trading Gym">
+<meta property="og:description" content="How to choose a stop, measure risk in R, and see why winning often isn't enough. A free lesson with worked numbers.">
+<meta property="og:url" content="https://umair706.github.io/day-trading-gym/lessons/day-trading-risk-management.html">
+<meta property="og:image" content="https://umair706.github.io/day-trading-gym/docs/social.png">
+<meta property="og:image:alt" content="Day Trading Gym, a free day trading course with a practice chart">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../plugins/trading-gym/app/icon.png">
+<link rel="apple-touch-icon" href="../plugins/trading-gym/app/icon.png">
+<link rel="stylesheet" href="../plugins/trading-gym/app/style.css">
+<style>
+main { max-width: 720px; } header, footer { max-width: 720px; }
+.chart { max-width: 420px; } .chart svg { width: 100%; height: auto; }
+main li { margin-bottom: 6px; max-width: 62ch; } .path li { margin: 0; max-width: none; }
+details { margin: 0 0 12px; } h3 { font-size: 18px; margin: 20px 0 6px; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Day trading risk management: stops, R and win rate","description":"How to choose a stop, measure risk in R, and see why winning often isn't enough. A free lesson with worked numbers.","url":"https://umair706.github.io/day-trading-gym/lessons/day-trading-risk-management.html","isAccessibleForFree":true,"inLanguage":"en","educationalLevel":"Beginner","timeRequired":"PT4M","dateModified":"2026-12-28","isPartOf":{"@type":"Course","@id":"https://umair706.github.io/day-trading-gym/#course","name":"Day Trading Gym","url":"https://umair706.github.io/day-trading-gym/","description":"A free day trading course for beginners: 14 short lessons and practice drills on hidden past market days, with Claude as an optional coach.","provider":{"@type":"Person","name":"Umair706","url":"https://github.com/Umair706"},"isAccessibleForFree":true,"inLanguage":"en","educationalLevel":"Beginner","license":"https://opensource.org/license/mit","dateModified":"2026-12-28"}}</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">Day Trading Gym</a>
+  <nav aria-label="Main"><a href="../plugins/trading-gym/app/index.html">Open the app</a><a href="https://github.com/Umair706/day-trading-gym">GitHub</a></nav>
+</header>
+<main>
+<p class="soft">Lesson 2 of 14 in a <a href="../">free day trading course</a>. About 4 minutes.</p>
+<h1>Day trading risk management: stops, R and win rate</h1>
+<p>Decide what you can lose before you think about winning.</p>
+<p><a class="btn main-btn" href="../plugins/trading-gym/app/index.html#/lesson/2">Do this lesson in the app</a></p>
+<h2>The honest starting point</h2>
+<p>Researchers followed people who started day trading in Brazil. Of the 1,551 who kept going for more than 300 days, <b>97% lost money</b>.</p>
+<p>That doesn't prove nobody can do it. It means you should test yourself cheaply first, and never count on it as income.</p>
+<h3>Check yourself</h3>
+<p>In one study, 97% of people who kept day trading for over 300 days lost money. What's a sensible way to use that?</p>
+<ul><li>Trade bigger to get ahead faster</li><li>Practise without real money first</li><li>Copy someone's signals</li></ul>
+<details><summary>Show the answer</summary><p><b>Practise without real money first.</b> Practice costs nothing. Finding out with real money can cost a lot.</p></details>
+<h2>The stop</h2>
+<p>A <b>stop</b> is the price where you admit the idea was wrong and get out. Choose it <b>before</b> you enter. Put it where price would prove you wrong.</p>
+<p>Don't move it further away when you're losing. That turns a small planned loss into a big one.</p>
+<div class="chart"><svg viewBox="0 0 340 210" width="340" height="210" role="img" aria-label="Example chart: The stop"><line x1="19.6" x2="19.6" y1="90.2" y2="161.1" class="wick up"></line><rect x="12.6" width="14" y="113.8" height="23.6" rx="1.5" class="up"></rect><line x1="46.8" x2="46.8" y1="90.2" y2="161.1" class="wick down"></line><rect x="39.8" width="14" y="113.8" height="23.6" rx="1.5" class="down"></rect><line x1="73.9" x2="73.9" y1="66.5" y2="161.1" class="wick up"></line><rect x="66.9" width="14" y="90.2" height="47.3" rx="1.5" class="up"></rect><line x1="101.1" x2="101.1" y1="66.5" y2="137.5" class="wick down"></line><rect x="94.1" width="14" y="90.2" height="23.6" rx="1.5" class="down"></rect><line x1="128.3" x2="128.3" y1="42.9" y2="137.5" class="wick up"></line><rect x="121.3" width="14" y="66.5" height="47.3" rx="1.5" class="up"></rect><line x1="155.4" x2="155.4" y1="42.9" y2="113.8" class="wick down"></line><rect x="148.4" width="14" y="66.5" height="23.6" rx="1.5" class="down"></rect><line x1="182.6" x2="182.6" y1="19.2" y2="113.8" class="wick up"></line><rect x="175.6" width="14" y="42.9" height="47.3" rx="1.5" class="up"></rect><g class="line entry"><line x1="0" x2="332" class="rule" y1="42.9" y2="42.9"></line><rect height="20" rx="4" class="tag" y="32.9" width="91" x="237"></rect><text x="321" y="46.9" class="tag-text" text-anchor="end">entry 1,000</text></g><g class="line stop"><line x1="0" x2="332" class="rule" y1="184.8" y2="184.8"></line><rect height="20" rx="4" class="tag" y="174.8" width="70" x="258"></rect><text x="321" y="188.8" class="tag-text" text-anchor="end">stop 994</text></g></svg></div>
+<h3>Check yourself</h3>
+<p>You buy at 1,000 because price held above 995. Which stop fits that idea?</p>
+<ul><li>999</li><li>994</li><li>No stop, just watch it</li></ul>
+<details><summary>Show the answer</summary><p><b>994.</b> Below 995 your idea is wrong. At 999, a normal wiggle would take you out.</p></details>
+<h2>R: your unit of risk</h2>
+<p><b>1R</b> is what you lose if your stop is hit.</p>
+<p>Buy at 1,000 with a stop at 995 and you risk 5 points, so 1R is 5 points. A target at 1,010 is 10 points away, so it's <b>2R</b>. R lets you compare any two trades fairly.</p>
+<h3>Check yourself</h3>
+<p>You buy at 1,000 with a stop at 990. Where is a 2R target?</p>
+<ul><li>1,010</li><li>1,020</li><li>1,002</li></ul>
+<details><summary>Show the answer</summary><p><b>1,020.</b> 1R is 10 points. Two times 10 is 20 points above 1,000.</p></details>
+<h2>Winning often isn't enough</h2>
+<p><b>Win 4 of 10 trades at 2R each:</b> +8R − 6R = <b>+2R</b>.<br><b>Win 7 of 10 trades at 0.3R each:</b> +2.1R − 3R = <b>−0.9R</b>.</p>
+<p>The second trader wins more often and still loses money.</p>
+<h3>Check yourself</h3>
+<p>Over 10 trades, which is better? Every loss is 1R.</p>
+<ul><li>5 wins at 1R each</li><li>4 wins at 2R each</li><li>They're the same</li></ul>
+<details><summary>Show the answer</summary><p><b>4 wins at 2R each.</b> 5 wins at 1R: 5 − 5 = 0. 4 wins at 2R: 8 − 6 = +2R.</p></details>
+<h2>Practise it</h2>
+<p>Reading isn't enough. The app lets you try this on real past market days with the date hidden, and checks your plan as well as the result. It's free, with no sign-up and no real money.</p>
+<p><a class="btn main-btn" href="../plugins/trading-gym/app/index.html#/lesson/2">Do this lesson in the app</a></p>
+<p>Before this: <a href="how-to-read-a-candlestick-chart.html">How to read a candlestick chart</a>. Next: <a href="opening-range-breakout.html">The opening range breakout, step by step</a>.</p>
+</main>
+<footer>Practice only. No real money, no signals, not financial advice. Free and open source (MIT). Last updated <time datetime="2026-12-28">2026-12-28</time>. <a href="https://github.com/Umair706/day-trading-gym">Code and sources</a></footer>
+</body>
+</html>

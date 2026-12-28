@@ -1,0 +1,32 @@
+# Day Trading Gym
+
+> A free, open source day trading course for beginners. It has 14 short lessons and a browser simulator that replays hidden past market days, with Claude as an optional coach. No sign-up, no signals, no real money.
+
+It teaches planning and risk. It doesn't promise profit: none of its three strategies clearly made money after costs in its own test.
+
+- [Start the course](https://umair706.github.io/day-trading-gym/): runs in any modern browser
+- [Source code](https://github.com/Umair706/day-trading-gym): MIT licence
+- Claude Code plugin: `/plugin install trading-gym --marketplace Umair706/day-trading-gym`
+
+## Lessons
+
+- [How to read a candlestick chart](https://umair706.github.io/day-trading-gym/lessons/how-to-read-a-candlestick-chart.html): Know what candles, long and short mean.
+- [Day trading risk management: stops, R and win rate](https://umair706.github.io/day-trading-gym/lessons/day-trading-risk-management.html): Decide what you can lose before you think about winning.
+- [The opening range breakout, step by step](https://umair706.github.io/day-trading-gym/lessons/opening-range-breakout.html): Learn one complete plan, from entry to exit.
+- [Position size, leverage and trading costs](https://umair706.github.io/day-trading-gym/lessons/position-size-leverage-costs.html): See the two hidden dangers: big positions and small costs.
+- [Market orders, limit orders and slippage](https://umair706.github.io/day-trading-gym/lessons/market-orders-limit-orders-slippage.html): Know the order types and why your price can differ.
+- [How to trade a pullback after a breakout](https://umair706.github.io/day-trading-gym/lessons/pullback-trading.html): Learn to wait for a better price after a breakout.
+- [The failed breakout, explained](https://umair706.github.io/day-trading-gym/lessons/failed-breakout.html): Spot a breakout that didn't hold.
+- [Trend, support and resistance for beginners](https://umair706.github.io/day-trading-gym/lessons/trend-support-resistance.html): See what's in the way before you choose a target.
+- [When not to trade](https://umair706.github.io/day-trading-gym/lessons/when-not-to-trade.html): Learn that skipping is a decision too.
+- [Do day trading strategies really work?](https://umair706.github.io/day-trading-gym/lessons/do-day-trading-strategies-work.html): Test a strategy before you believe in it.
+- [Trading signals, gurus and funded accounts](https://umair706.github.io/day-trading-gym/lessons/trading-signals-gurus-funded-accounts.html): Look at signals, gurus and funded accounts with clear eyes.
+- [Trading psychology: limits, luck and warning signs](https://umair706.github.io/day-trading-gym/lessons/trading-psychology.html): Set limits before you need them.
+- [How to review your trades with a journal](https://umair706.github.io/day-trading-gym/lessons/trading-journal.html): Turn past trades into one thing to improve.
+- [How to write a day trading plan](https://umair706.github.io/day-trading-gym/lessons/day-trading-plan.html): Write your own rules and know what comes next.
+
+## Research
+
+- [Strategy tests and studies](https://github.com/Umair706/day-trading-gym/blob/main/research/evidence.md)
+- [What 13 paid courses cover](https://github.com/Umair706/day-trading-gym/blob/main/research/courses.md)
+- [How the course teaches](https://github.com/Umair706/day-trading-gym/blob/main/research/learning.md)

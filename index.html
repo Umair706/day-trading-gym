@@ -1,9 +1,87 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<title>Day Trading Gym</title>
-<meta property="og:title" content="Day Trading Gym">
-<meta property="og:description" content="A free day trading course you practise on hidden past market days. No sign-up, no real money.">
-<meta http-equiv="refresh" content="0; url=plugins/trading-gym/app/index.html">
-<a href="plugins/trading-gym/app/index.html">Open Day Trading Gym</a>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free day trading course with a practice simulator | Day Trading Gym</title>
+<meta name="description" content="Free day trading course for beginners. 14 short lessons and a trading simulator that replays hidden past market days. No sign-up, no real money.">
+<link rel="canonical" href="https://umair706.github.io/day-trading-gym/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Day Trading Gym">
+<meta property="og:title" content="Free day trading course with a practice simulator | Day Trading Gym">
+<meta property="og:description" content="Free day trading course for beginners. 14 short lessons and a trading simulator that replays hidden past market days. No sign-up, no real money.">
+<meta property="og:url" content="https://umair706.github.io/day-trading-gym/">
+<meta property="og:image" content="https://umair706.github.io/day-trading-gym/docs/social.png">
+<meta property="og:image:alt" content="Day Trading Gym, a free day trading course with a practice chart">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="plugins/trading-gym/app/icon.png">
+<link rel="apple-touch-icon" href="plugins/trading-gym/app/icon.png">
+<link rel="stylesheet" href="plugins/trading-gym/app/style.css">
+<style>
+main { max-width: 720px; } header, footer { max-width: 720px; }
+.chart { max-width: 420px; } .chart svg { width: 100%; height: auto; }
+main li { margin-bottom: 6px; max-width: 62ch; } .path li { margin: 0; max-width: none; }
+details { margin: 0 0 12px; } h3 { font-size: 18px; margin: 20px 0 6px; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","@id":"https://umair706.github.io/day-trading-gym/#course","name":"Day Trading Gym","url":"https://umair706.github.io/day-trading-gym/","description":"A free day trading course for beginners: 14 short lessons and practice drills on hidden past market days, with Claude as an optional coach.","provider":{"@type":"Person","name":"Umair706","url":"https://github.com/Umair706"},"isAccessibleForFree":true,"inLanguage":"en","educationalLevel":"Beginner","license":"https://opensource.org/license/mit","dateModified":"2026-12-28","hasPart":[{"@type":"LearningResource","name":"How to read a candlestick chart","url":"https://umair706.github.io/day-trading-gym/lessons/how-to-read-a-candlestick-chart.html"},{"@type":"LearningResource","name":"Day trading risk management: stops, R and win rate","url":"https://umair706.github.io/day-trading-gym/lessons/day-trading-risk-management.html"},{"@type":"LearningResource","name":"The opening range breakout, step by step","url":"https://umair706.github.io/day-trading-gym/lessons/opening-range-breakout.html"},{"@type":"LearningResource","name":"Position size, leverage and trading costs","url":"https://umair706.github.io/day-trading-gym/lessons/position-size-leverage-costs.html"},{"@type":"LearningResource","name":"Market orders, limit orders and slippage","url":"https://umair706.github.io/day-trading-gym/lessons/market-orders-limit-orders-slippage.html"},{"@type":"LearningResource","name":"How to trade a pullback after a breakout","url":"https://umair706.github.io/day-trading-gym/lessons/pullback-trading.html"},{"@type":"LearningResource","name":"The failed breakout, explained","url":"https://umair706.github.io/day-trading-gym/lessons/failed-breakout.html"},{"@type":"LearningResource","name":"Trend, support and resistance for beginners","url":"https://umair706.github.io/day-trading-gym/lessons/trend-support-resistance.html"},{"@type":"LearningResource","name":"When not to trade","url":"https://umair706.github.io/day-trading-gym/lessons/when-not-to-trade.html"},{"@type":"LearningResource","name":"Do day trading strategies really work?","url":"https://umair706.github.io/day-trading-gym/lessons/do-day-trading-strategies-work.html"},{"@type":"LearningResource","name":"Trading signals, gurus and funded accounts","url":"https://umair706.github.io/day-trading-gym/lessons/trading-signals-gurus-funded-accounts.html"},{"@type":"LearningResource","name":"Trading psychology: limits, luck and warning signs","url":"https://umair706.github.io/day-trading-gym/lessons/trading-psychology.html"},{"@type":"LearningResource","name":"How to review your trades with a journal","url":"https://umair706.github.io/day-trading-gym/lessons/trading-journal.html"},{"@type":"LearningResource","name":"How to write a day trading plan","url":"https://umair706.github.io/day-trading-gym/lessons/day-trading-plan.html"}]}</script>
+<script>
+try {
+  if (location.hash.startsWith("#/") || localStorage.getItem("day-trading-gym")) location.replace("plugins/trading-gym/app/index.html" + location.hash);
+} catch { /* storage is blocked: stay here */ }
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./">Day Trading Gym</a>
+  <nav aria-label="Main"><a href="plugins/trading-gym/app/index.html">Open the app</a><a href="https://github.com/Umair706/day-trading-gym">GitHub</a></nav>
+</header>
+<main>
+<h1>Learn day trading by practising, for free</h1>
+<p>I built a free AI day trading course after researching more than 10 paid trading courses. You get 14 short lessons and a simulator that replays real past market days with the date hidden.</p>
+<p><a class="btn main-btn wide" href="plugins/trading-gym/app/index.html">Start lesson 1</a></p>
+<p class="soft">Works on a phone or a computer. No sign-up, nothing to install, no real money.</p>
+<p><img src="docs/demo.gif" width="320" height="591" style="max-width:100%;height:auto;border-radius:14px" alt="A drill: a hidden market day, a stop and target, then the result and the plan score"></p>
+<h2>How it works</h2>
+<p>After every drill you find out <b>two things</b>: how the trade went, and how good your plan was. A good plan can lose and a bad plan can win. Learning to tell them apart is the point.</p>
+<p>Short warm-ups bring old questions back just before you'd forget them. The Lab tests each strategy in the course on a year of prices, after costs, with the losers included.</p>
+<h2>The 14 lessons</h2>
+<p>Read them here, or do them in the app with practice after each one.</p>
+<ol class="path">
+<li><a href="lessons/how-to-read-a-candlestick-chart.html"><span class="num">1</span><span><b>How to read a candlestick chart</b><span class="soft small">Know what candles, long and short mean.</span></span></a></li>
+<li><a href="lessons/day-trading-risk-management.html"><span class="num">2</span><span><b>Day trading risk management: stops, R and win rate</b><span class="soft small">Decide what you can lose before you think about winning.</span></span></a></li>
+<li><a href="lessons/opening-range-breakout.html"><span class="num">3</span><span><b>The opening range breakout, step by step</b><span class="soft small">Learn one complete plan, from entry to exit.</span></span></a></li>
+<li><a href="lessons/position-size-leverage-costs.html"><span class="num">4</span><span><b>Position size, leverage and trading costs</b><span class="soft small">See the two hidden dangers: big positions and small costs.</span></span></a></li>
+<li><a href="lessons/market-orders-limit-orders-slippage.html"><span class="num">5</span><span><b>Market orders, limit orders and slippage</b><span class="soft small">Know the order types and why your price can differ.</span></span></a></li>
+<li><a href="lessons/pullback-trading.html"><span class="num">6</span><span><b>How to trade a pullback after a breakout</b><span class="soft small">Learn to wait for a better price after a breakout.</span></span></a></li>
+<li><a href="lessons/failed-breakout.html"><span class="num">7</span><span><b>The failed breakout, explained</b><span class="soft small">Spot a breakout that didn't hold.</span></span></a></li>
+<li><a href="lessons/trend-support-resistance.html"><span class="num">8</span><span><b>Trend, support and resistance for beginners</b><span class="soft small">See what's in the way before you choose a target.</span></span></a></li>
+<li><a href="lessons/when-not-to-trade.html"><span class="num">9</span><span><b>When not to trade</b><span class="soft small">Learn that skipping is a decision too.</span></span></a></li>
+<li><a href="lessons/do-day-trading-strategies-work.html"><span class="num">10</span><span><b>Do day trading strategies really work?</b><span class="soft small">Test a strategy before you believe in it.</span></span></a></li>
+<li><a href="lessons/trading-signals-gurus-funded-accounts.html"><span class="num">11</span><span><b>Trading signals, gurus and funded accounts</b><span class="soft small">Look at signals, gurus and funded accounts with clear eyes.</span></span></a></li>
+<li><a href="lessons/trading-psychology.html"><span class="num">12</span><span><b>Trading psychology: limits, luck and warning signs</b><span class="soft small">Set limits before you need them.</span></span></a></li>
+<li><a href="lessons/trading-journal.html"><span class="num">13</span><span><b>How to review your trades with a journal</b><span class="soft small">Turn past trades into one thing to improve.</span></span></a></li>
+<li><a href="lessons/day-trading-plan.html"><span class="num">14</span><span><b>How to write a day trading plan</b><span class="soft small">Write your own rules and know what comes next.</span></span></a></li>
+</ol>
+<h2>Common questions</h2>
+<h3>Is the day trading course really free?</h3>
+<p>Yes. The price is $0, with no paid level, no sign-up and no ads. The code and lessons are <a href="https://github.com/Umair706/day-trading-gym">open source</a>.</p>
+<h3>Who is it for?</h3>
+<p>Complete beginners, and anyone about to pay for a trading course who wants to try the ideas first. It isn't for people looking for signals or a trading bot.</p>
+<h3>Can I practise day trading without real money?</h3>
+<p>Yes, that's all it does. You trade past Bitcoin, Ether and Solana days with the date hidden. You choose long, short, wait or skip, then set a stop and a target.</p>
+<h3>Will it make me profitable?</h3>
+<p>Nobody can promise that, and most people who day trade lose money. In our own test, <a href="https://github.com/Umair706/day-trading-gym/blob/main/research/evidence.md">none of the three strategies in the course clearly made money</a> after costs. You can run the test yourself in the Lab.</p>
+<h3>Do I need Claude or any AI to use it?</h3>
+<p>No. The course runs in your browser without it. If you use Claude, it can look at your drills and give you one habit to fix.</p>
+<h3>How do I learn day trading with Claude?</h3>
+<p>In Claude Code, install the plugin with <code>/plugin install trading-gym --marketplace Umair706/day-trading-gym</code>, then type <code>/trading-gym:start</code>. Without Claude Code, open Progress in the app and tap Open in Claude.</p>
+<h3>Does it cover stocks?</h3>
+<p>The drills use crypto prices on weekdays, from 9:30 to 16:00 New York time. The ideas in the lessons are used in stocks too, but stocks may behave differently.</p>
+<h2>Words used in the course</h2>
+<dl><dt>Breakout</dt><dd>A candle closes outside the opening range.</dd><dt>Candle</dt><dd>A small picture of price over 5 minutes: first, last, highest and lowest price.</dd><dt>Chasing</dt><dd>Getting in after price has already run a long way.</dd><dt>Failed breakout</dt><dd>Price closes outside the opening range, then closes back inside it.</dd><dt>Leverage</dt><dd>Trading with borrowed money, so your position is bigger than your account.</dd><dt>Long</dt><dd>Buy first, sell later. You gain if price rises.</dd><dt>Opening range</dt><dd>The highest and lowest price of the first 15 minutes. It's the grey band on the chart.</dd><dt>Point</dt><dd>A price move of 1, like 1,000 to 1,001.</dd><dt>Position</dt><dd>How much you hold in total. It can be much bigger than what you risk.</dd><dt>Pullback</dt><dd>Price breaks out, runs, then drifts back near the range.</dd><dt>R</dt><dd>Your planned loss. If you risk $100, then 1R is $100 and 2R is $200.</dd><dt>Setup</dt><dd>The pattern on the chart that gives you a reason to trade.</dd><dt>Short</dt><dd>Borrow and sell first, buy back later. You gain if price falls.</dd><dt>Slippage</dt><dd>The gap between the price you saw and the price you got.</dd><dt>Stop</dt><dd>The price where you get out because the idea was wrong.</dd><dt>Target</dt><dd>The price where you take your profit.</dd></dl>
+<h2>How it was made</h2>
+<p>I read public outlines and reviews of <a href="https://github.com/Umair706/day-trading-gym/blob/main/research/courses.md">13 paid courses</a>. I didn't buy or take them, and nothing is copied from them. I used Claude to help research and build this. The <a href="https://github.com/Umair706/day-trading-gym/blob/main/research/evidence.md">studies and strategy tests</a> and the <a href="https://github.com/Umair706/day-trading-gym/blob/main/research/learning.md">research behind the teaching</a> are public, so please check my work.</p>
+</main>
+<footer>Practice only. No real money, no signals, not financial advice. Free and open source (MIT). Last updated <time datetime="2026-12-28">2026-12-28</time>. <a href="https://github.com/Umair706/day-trading-gym">Code and sources</a></footer>
+</body>
 </html>

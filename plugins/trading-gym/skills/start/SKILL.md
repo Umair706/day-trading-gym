@@ -1,5 +1,5 @@
 ---
-description: Open Day Trading Gym, the free day trading course with replay drills, in the learner's browser. Use when they want to start, practise, drill or test a strategy.
+description: Open Day Trading Gym, the free beginner day trading course and practice simulator, in the learner's browser. Use when they want to learn day trading, start the course, practise or paper trade without real money, drill, or test a strategy.
 allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/gym.py" *) Bash(python "${CLAUDE_PLUGIN_ROOT}/gym.py" *)
 hooks:
   PreToolUse:
