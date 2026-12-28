@@ -681,7 +681,7 @@
 ${plural(s.drills, "drill")}, ${plural(s.trades, "trade")}, ${plural(s.skips, "skip")}. Clean plan streak ${s.streak}, best ${s.best}.
 Missed checks in the last 10 drills: ${s.missed.map(([k, n]) => `${NAMES[k]} ${n}`).join(", ") || "none"}.
 Latest drills, oldest first:
-${recent.map((r, i) => `${i + 1}. ${r}`).join("\n")}
+${recent.map((r, i) => `Drill ${s.drills - recent.length + i + 1}: ${r}`).join("\n")}
 
 In plain words and under 200 words: tell me the one habit to fix first and why, show how to fix it with a small example, and set a goal for my next 5 drills. Then ask me one question to check I understood. Don't promise profit or tell me what to trade with real money.`;
   }

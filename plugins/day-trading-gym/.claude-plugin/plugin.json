@@ -1,0 +1,15 @@
+{
+  "name": "day-trading-gym",
+  "displayName": "Day Trading Gym",
+  "version": "1.0.0",
+  "description": "Learn day trading as a beginner: 14 short lessons taught by Claude, and coaching on practice drills you play on past crypto prices in a free web app. No real money, no signals.",
+  "author": { "name": "Umair706", "url": "https://github.com/Umair706" },
+  "homepage": "https://umair706.github.io/day-trading-gym/",
+  "repository": "https://github.com/Umair706/day-trading-gym",
+  "license": "MIT",
+  "keywords": ["day-trading", "trading-course", "learn-trading", "trading-education", "trading-simulator", "risk-management", "trading-psychology", "coach"],
+  "icon": "./icon.png",
+  "documentationUrl": "https://umair706.github.io/day-trading-gym/",
+  "supportUrl": "https://github.com/Umair706/day-trading-gym/issues",
+  "privacyPolicyUrl": "https://umair706.github.io/day-trading-gym/privacy.html"
+}

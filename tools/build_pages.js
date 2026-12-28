@@ -1,4 +1,5 @@
-/* Writes the plain web pages: the home page, one page per lesson, sitemap.xml and llms.txt.
+/* Writes the plain web pages: the home page, one page per lesson, privacy.html, sitemap.xml and llms.txt.
+   Also writes the lesson text and licence for the plugin made for Claude's directory (plugins/day-trading-gym).
    The app draws its lessons with JavaScript, which many search and AI crawlers don't run.
    These pages hold the same words, taken from lessons.js.
 
@@ -102,7 +103,7 @@ details { margin: 0 0 12px; } h3 { font-size: 18px; margin: 20px 0 6px; }
 <main>
 ${body}
 </main>
-<footer>Practice only. No real money, no signals, not financial advice. Free and open source (MIT). Last updated <time datetime="${UPDATED}">${UPDATED}</time>. <a href="${REPO}">Code and sources</a></footer>
+<footer>Practice only. No real money, no signals, not financial advice. Free and open source (MIT). Last updated <time datetime="${UPDATED}">${UPDATED}</time>. <a href="${REPO}">Code and sources</a>. <a href="${up}privacy.html">Privacy</a></footer>
 </body>
 </html>
 `;
@@ -185,11 +186,60 @@ ${QUESTIONS.map(([q, a]) => `<h3>${q}</h3>\n<p>${a}</p>`).join("\n")}
   });
 }
 
+function privacyPage() {
+  const title = "Privacy", description = "What Day Trading Gym and its Claude plugins store, and who can see it. No accounts, no ads, no tracking code.";
+  return page({
+    url: "privacy.html", title: `${title} | Day Trading Gym`, description, up: "",
+    data: { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: `${SITE}privacy.html`, dateModified: UPDATED },
+    body: `<h1>Privacy</h1>
+<p>Day Trading Gym has no accounts, no ads and no tracking code. I don't receive any information about you or your drills.</p>
+<h2>The web app</h2>
+<ul>
+<li><b>Your progress</b> stays in your own browser: your drills, lessons and the trading plan you write. It's kept until you delete it on the Progress page or clear your browser's data.</li>
+<li><b>GitHub</b> hosts these pages, so it can see your internet address when you visit. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
+<li><b>Binance</b> provides the past prices. Your browser downloads them from data.binance.vision, so Binance can see your internet address too. Your drills aren't sent there.</li>
+</ul>
+<h2>Coaching with Claude</h2>
+<p>Claude only sees your drills if you send them. In the app, that's when you tap Open in Claude or paste the message yourself. Anthropic then handles it like any other message you send to Claude, under <a href="https://www.anthropic.com/legal/privacy">its privacy policy</a>.</p>
+<h2>The Claude plugins</h2>
+<ul>
+<li><b>day-trading-gym</b>, the version made for Claude's plugin directory, is only written instructions and lesson text. It runs no programs, and saves and sends nothing.</li>
+<li><b>trading-gym</b>, the version you install in Claude Code from GitHub, also saves your progress in a folder called .trading-gym in your home folder, so Claude can read your drills there. Delete that folder to remove it.</li>
+</ul>
+<h2>Questions</h2>
+<p><a href="${REPO}/issues">Open an issue on GitHub</a>. Issues are public, so don't put private details in one.</p>`,
+  });
+}
+
+/* The lessons as text for the directory plugin, which has no app inside it. */
+function lessonText() {
+  return `# The 14 lessons
+
+Prices in the examples are made up. Every practice day starts at a price of 1,000.
+
+${LESSONS.map((l, i) => `## Lesson ${l.id}: ${l.title}
+
+Goal: ${l.goal} Page: ${SITE}lessons/${PAGES[i][0]}.html
+
+${l.steps.map((s, k) => `### ${l.id}.${k + 1} ${s.t}
+
+${s.x.replace(/<br>/g, "\n").replace(/<\/?b>/g, "**")}
+${s.fig ? `\nChart: ${SITE}#/lesson/${l.id}/${k + 1}\n` : ""}
+Question: ${s.q}
+${s.o.map((o, j) => `- ${o}${j === s.a ? " (right answer)" : ""}`).join("\n")}
+
+Why: ${s.why}`).join("\n\n")}`).join("\n\n")}
+`;
+}
+
 function build() {
-  const urls = ["", ...PAGES.map(([slug]) => `lessons/${slug}.html`)];
+  const urls = ["", "privacy.html", ...PAGES.map(([slug]) => `lessons/${slug}.html`)];
   return {
     "index.html": homePage(),
     ...Object.fromEntries(LESSONS.map((l, i) => [`lessons/${PAGES[i][0]}.html`, lessonPage(l, i)])),
+    "privacy.html": privacyPage(),
+    "plugins/day-trading-gym/skills/lesson/lessons.md": lessonText(),
+    "plugins/day-trading-gym/LICENSE": fs.readFileSync(path.join(ROOT, "LICENSE"), "utf8"),
     "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${UPDATED}</lastmod></url>`).join("\n")}
