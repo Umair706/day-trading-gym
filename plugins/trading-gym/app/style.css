@@ -77,7 +77,13 @@ fieldset { border: 0; padding: 0; margin: 0 0 14px; } legend { font-weight: 650;
 .chip[aria-pressed=true] { background: var(--button); color: var(--on-button); border-color: var(--button); }
 .prices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 label { font-weight: 600; font-size: 15px; }
-input[type=number], select, textarea { font: inherit; width: 100%; min-height: 46px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); margin-top: 4px; }
+input[inputmode=decimal], select, textarea { font: inherit; width: 100%; min-height: 46px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); margin-top: 4px; }
+.todo { font-weight: 600; margin: 0 0 10px; } .todo:empty { display: none; }
+.plan fieldset .row { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-height: 480px) { .planning { position: static; } } /* a phone on its side has no room for a fixed chart */
+.plan .prices, .plan fieldset { scroll-margin-top: 46vh; } /* clear of the chart that stays on top */
+.nudge { animation: nudge 1.2s; border-radius: 10px; }
+@keyframes nudge { 0%, 60% { outline: 3px solid var(--down); outline-offset: 4px; } 100% { outline: 3px solid transparent; outline-offset: 4px; } }
 .numbers { font-variant-numeric: tabular-nums; }
 .checks { list-style: none; padding: 0; margin: 0 0 14px; }
 .checks li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 7px 0; }

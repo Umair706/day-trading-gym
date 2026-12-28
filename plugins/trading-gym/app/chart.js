@@ -89,6 +89,7 @@
       let hit;
       if (line.drag) {
         hit = node("rect", { x: 0, width: W, height: 44, class: "hit" }, g);
+        hit.addEventListener("touchstart", e => e.preventDefault(), { passive: false }); // or iPhones may scroll instead of drag
         hit.addEventListener("pointerdown", e => {
           e.preventDefault();
           hit.setPointerCapture(e.pointerId);

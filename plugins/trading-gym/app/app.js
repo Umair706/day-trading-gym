@@ -37,6 +37,17 @@
   const roomy = count => Math.max(Math.ceil(count * 1.22) + 2, 36);
   /** Move the keyboard and screen reader to what just changed. */
   function focusOn(e) { e.setAttribute("tabindex", "-1"); e.focus({ preventScroll: true }); }
+  /** Point at what's missing, where the learner can see it. */
+  function nudge(message, where) {
+    for (const e of [message, where]) { e.classList.remove("nudge"); void e.offsetWidth; e.classList.add("nudge"); }
+    where.scrollIntoView({ block: "nearest" });
+    message.scrollIntoView({ block: "nearest" });
+  }
+  /** A price as people type it: 1005, 1005.5, 1005,5 or 1,005. Null if it isn't one yet. Days start at 1,000. */
+  function typedPrice(text) {
+    const t = text.trim(), v = Number(/^\d{1,3},\d{3}(\.\d*)?$/.test(t) ? t.replace(",", "") : t.replace(",", "."));
+    return t && v >= 300 && v <= 3000 ? G.round(v, 2) : null;
+  }
   /** Draw something now and again when the screen changes width, such as when a phone is turned. */
   let redraws = [], width = innerWidth;
   function later(draw) { redraws.push(draw); queueMicrotask(draw); }
@@ -406,7 +417,7 @@
     catch (err) {
       if (mine !== screen) return;
       console.error(err);
-      return show(el("h1", { text: "Couldn't load prices" }), el("p", { text: "Check your connection, then try again. If it keeps failing, a blocker or your network may be stopping data.binance.vision." }),
+      return show(el("h1", { text: "Couldn't load prices" }), el("p", { text: typeof DecompressionStream === "undefined" ? "This browser is too old to open the price files. Update it (on an iPhone, that's iOS 16.4 or newer) or use another device." : "Check your connection, then try again. If it keeps failing, a blocker or your network may be stopping data.binance.vision." }),
         el("button", { class: "main-btn", text: "Try again", onclick: route }));
     }
     if (mine !== screen) return;
@@ -434,6 +445,7 @@
       Chart.candles(chart, { bars: visible(), slots: slots(), height, range, scale: side ? scale : undefined, lines,
         onDrag: (id, p, finished) => {
           if (id === "stop") stop = p; else target = p;
+          unfinished.delete(id);
           update();
           if (finished) { rescale(); draw(); }
           return { id, drag: true, price: p, text: `${id} ${p.toFixed(1)}` };
@@ -465,20 +477,32 @@
     }
 
     let update = () => {};
+    const unfinished = new Set(); // boxes holding text that isn't a price yet, so the trade has to wait
     function plan(which) {
       side = which;
       chart.classList.add("planning");
-      const sign = side === "long" ? 1 : -1, gap = G.typical(bars, seen) * 1.5;
+      const sign = side === "long" ? 1 : -1, gap = Math.max(G.typical(bars, seen) * 1.5, 3 * price() * G.FEE); // never so close that costs block the trade
       stop = G.round(price() - sign * gap, 1); target = G.round(price() + sign * gap, 1);
       rescale(); draw();
-      const field = id => el("input", { type: "number", step: "0.5", inputmode: "decimal", id, value: id === "stop" ? stop : target, onchange: e => {
-        const v = parseFloat(e.target.value);
-        if (Number.isFinite(v) && v > 0 && v < 5000) { if (id === "stop") stop = v; else target = v; rescale(); draw(); }
-        update();
-      } });
+      unfinished.clear();
+      const field = id => el("input", { type: "text", inputmode: "decimal", autocomplete: "off", id, value: id === "stop" ? stop : target,
+        oninput: e => {
+          const v = typedPrice(e.target.value);
+          unfinished.delete(id);
+          if (v === null) unfinished.add(id);
+          else { if (id === "stop") stop = v; else target = v; rescale(); draw(); }
+          update();
+        } });
       const stopBox = field("stop"), targetBox = field("target");
-      const numbers = el("p", { class: "numbers", role: "status" }), live = el("ul", { class: "checks" });
-      const go = el("button", { class: "main-btn", text: "Place trade", onclick: trade });
+      const numbers = el("p", { class: "numbers" }), live = el("ul", { class: "checks" });
+      const missing = () => unfinished.size ? `Type a full price for your ${[...unfinished][0]}, such as ${price().toFixed(0)}.`
+        : G.planProblem(bars, seen, side, stop, target) || (setup ? "" : "One thing left: tap one of the buttons under “What do you see on the chart?”");
+      const todo = el("p", { class: "todo", role: "status" });
+      // The button always works: if something is missing, it says what and shows where.
+      const go = el("button", { class: "main-btn", text: "Place trade", onclick: () => {
+        if (!missing()) return trade();
+        nudge(todo, unfinished.size || G.planProblem(bars, seen, side, stop, target) ? prices : question);
+      } });
       const chips = el("div", { class: "row" }, ...Object.entries(G.SETUPS).map(([id, text]) => el("button", { class: "chip", "aria-pressed": "false", text, onclick: e => {
         setup = id;
         for (const c of chips.children) c.setAttribute("aria-pressed", String(c === e.currentTarget));
@@ -486,22 +510,23 @@
       } })));
       const toggle = daily ? null : el("label", { class: "toggle" }, el("input", { type: "checkbox", ...(store.help ? { checked: "" } : {}), onchange: e => { store.help = e.target.checked; save(); update(); } }), "Check my plan as I build it");
       update = () => {
-        stopBox.value = stop; targetBox.value = target;
-        const problem = G.planProblem(bars, seen, side, stop, target);
-        go.disabled = !!problem || !setup;
-        if (problem) { numbers.textContent = problem; put(live); return; }
+        for (const [box, value] of [[stopBox, stop], [targetBox, target]]) if (box !== document.activeElement && !unfinished.has(box.id)) box.value = value;
+        todo.textContent = missing();
+        if (unfinished.size || G.planProblem(bars, seen, side, stop, target)) { numbers.textContent = ""; put(live); return; }
         const n = G.planNumbers(bars, seen, side, stop, target);
         numbers.textContent = `Risk $100 to make $${Math.round(n.reward * 100)} (${n.reward.toFixed(1)}R). Costs about $${Math.round(n.cost * 100)}. Position about $${n.position.toLocaleString("en-US")}.`;
         put(live, ...(help() && setup ? G.checkPlan(bars, seen, side, stop, target, setup).map(c => el("li", { class: c.ok ? "ok" : "no" }, icon(c.ok), el("span", { text: c.title }))) : []));
       };
+      const prices = el("div", { class: "prices" }, el("label", {}, "Stop", stopBox), el("label", {}, "Target", targetBox));
+      const question = el("fieldset", {}, el("legend", { text: "What do you see on the chart? Choose one." }), chips);
       put(panel,
         el("div", { class: "plan" },
           el("div", {},
             el("p", { text: store.drills.length < 3 && !daily ? `Going ${side}. Drag the stop to where you'd be wrong. ${G.read(bars, seen).state === "failed" ? `Just past the day's ${side === "long" ? "lowest" : "highest"} price is a common place.` : `The ${side === "long" ? "bottom" : "top"} of the grey band is a common place.`} Then drag the target until you could make at least 1.5 times what you risk.` : `Going ${side}. Drag the stop and target on the chart, or type them.` }),
-            el("div", { class: "prices" }, el("label", {}, "Stop", stopBox), el("label", {}, "Target", targetBox)), numbers),
+            prices, numbers),
           el("div", {},
-            el("fieldset", {}, el("legend", { text: "What do you see on the chart?" }), chips), live, toggle)),
-        el("div", { class: "row" }, go, el("button", { text: "Back", onclick: decide })));
+            question, live, toggle)),
+        todo, el("div", { class: "row" }, go, el("button", { text: "Back", onclick: decide })));
       update();
       focusOn(panel.querySelector("p"));
     }
@@ -624,10 +649,13 @@
     const out = el("div", { "aria-live": "polite" });
     let guess = null, busy = false;
     const guesses = el("div", { class: "row" }, ...["Makes money", "Loses money", "Too close to call"].map(text => el("button", { class: "chip", "aria-pressed": "false", text, onclick: e => {
-      guess = text; button.disabled = busy;
+      guess = text; todo.textContent = "";
       for (const c of guesses.children) c.setAttribute("aria-pressed", String(c === e.currentTarget));
     } })));
+    const todo = el("p", { class: "todo", role: "status" });
     const run = async () => {
+      if (busy) return;
+      if (!guess) { todo.textContent = "Tap your guess first."; return nudge(todo, guesses); }
       button.disabled = busy = true;
       try {
         if (!year) put(out, el("p", { class: "soft", text: "Downloading a year of prices, about 6 MB…" }));
@@ -637,14 +665,14 @@
         console.error(err);
         if (mine === screen) put(out, el("p", { text: "Couldn't download the prices. Check your connection and try again." }));
       }
-      busy = false; button.disabled = !guess;
+      busy = false; button.disabled = false;
     };
-    const button = el("button", { class: "main-btn", text: "Run the test", onclick: run, disabled: "" });
-    for (const box of [setup, reward, fee]) box.onchange = () => { guess = null; for (const c of guesses.children) c.setAttribute("aria-pressed", "false"); button.disabled = true; put(out); };
+    const button = el("button", { class: "main-btn", text: "Run the test", onclick: run });
+    for (const box of [setup, reward, fee]) box.onchange = () => { guess = null; for (const c of guesses.children) c.setAttribute("aria-pressed", "false"); put(out); };
     show(el("h1", { text: "Test a strategy" }),
       el("p", { text: "Run a setup from the course on every weekday of the last 12 months of Bitcoin prices. You see every trade it would have taken, not only the winners." }),
       el("div", { class: "controls" }, el("label", {}, "Setup", setup), el("label", {}, "Target", reward), el("label", {}, "Costs", fee)),
-      el("fieldset", {}, el("legend", { text: "Guess first: what will it do after costs?" }), guesses), button, el("div", { style: "height:16px" }), out);
+      el("fieldset", {}, el("legend", { text: "Guess first: what will it do after costs?" }), guesses), todo, button, el("div", { style: "height:16px" }), out);
 
     function report(days) {
       const o = { setup: setup.value, reward: Number(reward.value), fee: Number(fee.value) };
