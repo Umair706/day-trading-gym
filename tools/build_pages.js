@@ -1,4 +1,5 @@
-/* Writes the plain web pages: the home page, one page per lesson, privacy.html, sitemap.xml and llms.txt.
+/* Writes the plain web pages: the home page, one page per lesson, simulator.html,
+   claude.html, privacy.html, sitemap.xml and llms.txt.
    Also writes the lesson text and licence for the plugin made for Claude's directory (plugins/day-trading-gym).
    The app draws its lessons with JavaScript, which many search and AI crawlers don't run.
    These pages hold the same words, taken from lessons.js.
@@ -11,7 +12,7 @@ const ROOT = path.join(__dirname, "..");
 const APP = "plugins/trading-gym/app/";
 const SITE = "https://umair706.github.io/day-trading-gym/";
 const REPO = "https://github.com/Umair706/day-trading-gym";
-const UPDATED = "2026-12-28"; // change this when the lessons or these pages change
+const UPDATED = "2026-12-29"; // change this when the lessons or these pages change
 
 const LESSONS = require(`../${APP}lessons.js`);
 const Gym = require(`../${APP}engine.js`);
@@ -67,7 +68,7 @@ function chart(fig, label) {
 }
 
 /* ---- Pages ---- */
-function page({ url, title, description, up, body, data, head = "" }) {
+function page({ url, title, description, up, body, data, crumb, head = "" }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -91,14 +92,17 @@ function page({ url, title, description, up, body, data, head = "" }) {
 main { max-width: 720px; } header, footer { max-width: 720px; }
 .chart { max-width: 420px; } .chart svg { width: 100%; height: auto; }
 main li { margin-bottom: 6px; max-width: 62ch; } .path li { margin: 0; max-width: none; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--tint); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
 details { margin: 0 0 12px; } h3 { font-size: 18px; margin: 20px 0 6px; }
 </style>
-<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>${head}
+<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>${crumb ? `
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Day Trading Gym", item: SITE }, { "@type": "ListItem", position: 2, name: crumb, item: SITE + url }] })}</script>` : ""}${head}
 </head>
 <body>
 <header>
   <a class="brand" href="${up || "./"}">Day Trading Gym</a>
-  <nav aria-label="Main"><a href="${up}${APP}index.html">Open the app</a><a href="${REPO}">GitHub</a></nav>
+  <nav aria-label="Main"><a href="${up}${APP}index.html">Open the app</a><a href="${up}simulator.html">Simulator</a><a href="${up}claude.html">Claude</a><a href="${REPO}">GitHub</a></nav>
 </header>
 <main>
 ${body}
@@ -126,7 +130,7 @@ ${s.fig ? chart(s.fig, `Example chart: ${s.t}`) + "\n" : ""}<h3>Check yourself</
 <ul>${s.o.map(o => `<li>${o}</li>`).join("")}</ul>
 <details><summary>Show the answer</summary><p><b>${s.o[s.a]}.</b> ${s.why}</p></details>`).join("\n");
   return page({
-    url: `lessons/${slug}.html`, title: `${title} | Day Trading Gym`, description, up: "../",
+    url: `lessons/${slug}.html`, title: `${title} | Day Trading Gym`, description, up: "../", crumb: title,
     data: { "@context": "https://schema.org", "@type": "LearningResource", name: title, description, url: `${SITE}lessons/${slug}.html`,
       isAccessibleForFree: true, inLanguage: "en", educationalLevel: "Beginner", timeRequired: `PT${l.minutes}M`, dateModified: UPDATED, isPartOf: COURSE },
     body: `<p class="soft">Lesson ${l.id} of ${LESSONS.length} in a <a href="../">free day trading course</a>. About ${l.minutes} minutes.</p>
@@ -135,7 +139,7 @@ ${s.fig ? chart(s.fig, `Example chart: ${s.t}`) + "\n" : ""}<h3>Check yourself</
 <p><a class="btn main-btn" href="${open}">Do this lesson in the app</a></p>
 ${steps}
 <h2>Practise it</h2>
-<p>Reading isn't enough. The app lets you try this on real past market days with the date hidden, and checks your plan as well as the result. It's free, with no sign-up and no real money.</p>
+<p>Reading isn't enough. The app lets you try this on real past market days with the date hidden, and checks your plan as well as the result. See <a href="../simulator.html">how the simulator works</a>. It's free, with no sign-up and no real money.</p>
 <p><a class="btn main-btn" href="${open}">Do this lesson in the app</a></p>
 <p>${[before && `Before this: <a href="${before[0]}.html">${before[1]}</a>.`, next && `Next: <a href="${next[0]}.html">${next[1]}</a>.`].filter(Boolean).join(" ")}</p>`,
   });
@@ -148,7 +152,7 @@ const QUESTIONS = [
   ["Can I practise day trading without real money?", "Yes, that's all it does. You trade past Bitcoin, Ether and Solana days with the date hidden. You choose long, short, wait or skip, then set a stop and a target."],
   ["Will it make me profitable?", `Nobody can promise that, and most people who day trade lose money. In our own test, <a href="${REPO}/blob/main/research/evidence.md">none of the three strategies in the course clearly made money</a> after costs. You can run the test yourself in the Lab.`],
   ["Do I need Claude or any AI to use it?", "No. The course runs in your browser without it. If you use Claude, it can look at your drills and give you one habit to fix."],
-  ["How do I learn day trading with Claude?", `In Claude Code, install the plugin with <code>/plugin install trading-gym --marketplace Umair706/day-trading-gym</code>, then type <code>/trading-gym:start</code>. Without Claude Code, open Progress in the app and tap Open in Claude.`],
+  ["How do I learn day trading with Claude?", "The easy way needs no setup: play a few drills, open Progress in the app and tap Open in Claude. If you use Claude Code, you can also <a href=\"claude.html\">install the plugin on your computer</a>."],
   ["Does it cover stocks?", "The drills use crypto prices on weekdays, from 9:30 to 16:00 New York time. The ideas in the lessons are used in stocks too, but stocks may behave differently."],
 ];
 
@@ -171,7 +175,7 @@ try {
 <p><img src="docs/demo.gif" width="320" height="591" style="max-width:100%;height:auto;border-radius:14px" alt="A drill: a hidden market day, a stop and target, then the result and the plan score"></p>
 <h2>How it works</h2>
 <p>After every drill you find out <b>two things</b>: how the trade went, and how good your plan was. A good plan can lose and a bad plan can win. Learning to tell them apart is the point.</p>
-<p>Short warm-ups bring old questions back just before you'd forget them. The Lab tests each strategy in the course on a year of prices, after costs, with the losers included.</p>
+<p>Short warm-ups bring old questions back just before you'd forget them. The Lab tests each strategy in the course on a year of prices, after costs, with the losers included. Read more about <a href="simulator.html">the day trading simulator</a>.</p>
 <h2>The 14 lessons</h2>
 <p>Read them here, or do them in the app with practice after each one.</p>
 <ol class="path">
@@ -186,10 +190,73 @@ ${QUESTIONS.map(([q, a]) => `<h3>${q}</h3>\n<p>${a}</p>`).join("\n")}
   });
 }
 
+function simulatorPage() {
+  const title = "Free day trading simulator for beginners";
+  const description = "Practise day trading free in your browser on real past market days with the date hidden. Set a stop and target, then see the result and a plan check.";
+  const open = hash => `${APP}index.html#/${hash}`;
+  return page({
+    url: "simulator.html", title: `${title} | Day Trading Gym`, description, up: "", crumb: title,
+    data: { "@context": "https://schema.org", "@type": "WebApplication", name: "Day Trading Gym simulator", description, url: `${SITE}simulator.html`,
+      applicationCategory: "EducationalApplication", operatingSystem: "Any", browserRequirements: "Needs JavaScript", isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, dateModified: UPDATED },
+    body: `<h1>${title}</h1>
+<p>Trade real past market days without real money. The market and date are hidden, so you can't remember what happened next. It runs in your browser on a phone or a computer, with no sign-up.</p>
+<p><a class="btn main-btn wide" href="${open("drill/mixed")}">Start a drill</a></p>
+<h2>What happens in a drill</h2>
+<ol>
+<li>You see the start of a day, one candle for every 5 minutes, with the opening range marked in grey.</li>
+<li>You choose <b>long</b>, <b>short</b>, <b>wait</b> or <b>skip</b>.</li>
+<li>If you trade, you drag your stop and target on the chart and say what you see: a breakout, a pullback, a failed breakout or something else.</li>
+<li>The rest of the day plays out in a few seconds.</li>
+<li>You get two answers: how the trade went after costs, and how good your plan was.</li>
+</ol>
+<h2>Ways to practise</h2>
+<ul>
+<li><a href="${open("drill/breakout")}">Breakout drills</a>, <a href="${open("drill/pullback")}">pullback drills</a> and <a href="${open("drill/failed")}">failed breakout drills</a> start at that moment of the day.</li>
+<li><a href="${open("daily")}">Today's drill</a> is the same hidden day for everyone.</li>
+<li><a href="${open("read")}">Quick read</a> shows ten charts in about 2 minutes, to train your eye.</li>
+<li><a href="${open("lab")}">The Lab</a> tests a strategy on a year of past Bitcoin prices, after costs.</li>
+</ul>
+<h2>How trades are filled</h2>
+<p>You get in at the opening price of the next candle. If one candle touches both your stop and your target, the stop counts first. Costs are 0.05% each way. Any trade still open at 16:00 New York time is closed. These rules are a little strict on purpose, so practice doesn't look better than real life.</p>
+<h2>How it differs from paper trading</h2>
+<p>Paper trading usually follows the live market, so one day of practice takes a day. Here a full day takes a minute or two, and you can stop at any time. But there's no live market, no order book, and no practice at using a broker's screen. If you go further, a broker's demo account is the next step.</p>
+<h2>What it can't tell you</h2>
+<p>It can't tell you whether you'd make money. The drills use Bitcoin, Ether and Solana prices, so stocks may behave differently. In our own test, passing every plan check <a href="${REPO}/blob/main/research/evidence.md#do-the-plan-checks-predict-winning-trades">didn't predict winning trades</a>.</p>
+<h2>New to trading?</h2>
+<p>Start with <a href="lessons/${PAGES[0][0]}.html">how to read a candlestick chart</a> and <a href="lessons/${PAGES[1][0]}.html">day trading risk management</a>, or see <a href="./">all 14 free lessons</a>.</p>`,
+  });
+}
+
+/* Setting up the Claude Code plugin from a copy of the repo. The README has the same steps. */
+function claudePage() {
+  const title = "Learn day trading with Claude", description = "Two free ways to use Claude as your day trading practice coach: send your drills from the app, or install the Claude Code plugin from GitHub.";
+  const commands = lines => `<pre><code>${lines.map(attr).join("\n")}</code></pre>`;
+  return page({
+    url: "claude.html", title: `${title} | Day Trading Gym`, description, up: "", crumb: title,
+    data: { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: `${SITE}claude.html`, isPartOf: COURSE, dateModified: UPDATED },
+    body: `<h1>${title}</h1>
+<p>Claude can look at your practice drills and pick the one habit to fix first. It's optional: the course and the simulator work without it.</p>
+<h2>The easy way: from the app</h2>
+<p>Play a few drills, open <a href="${APP}index.html#/progress">Progress</a> and tap <b>Open in Claude</b>. The message is written for you, and you can read it before you send it. You need a Claude account.</p>
+<h2>In Claude Code: install the plugin on your computer</h2>
+<p>With the plugin, Claude reads your drills by itself, opens the real chart of one, and can teach any lesson as a conversation. It isn't in Claude's plugin directory yet, so you install it from a copy of the repo. You need <a href="https://code.claude.com/docs/en/setup">Claude Code</a>, <a href="https://git-scm.com/downloads">Git</a> and <a href="https://www.python.org/downloads/">Python</a> 3.9 or newer.</p>
+<p>Open a terminal and run these one at a time:</p>
+${commands([`git clone ${REPO}.git`, "cd day-trading-gym", "claude plugin marketplace add ./", "claude plugin install trading-gym@day-trading-gym", "claude"])}
+<p>The last line opens Claude Code. Then type:</p>
+${commands(["/trading-gym:start"])}
+<p>The gym opens in your browser. After a few drills, type <code>/trading-gym:coach</code> for feedback, or <code>/trading-gym:lesson 3</code> to have Claude teach lesson 3.</p>
+<p>Keep the day-trading-gym folder, because the plugin runs from it. The <a href="${REPO}#set-up-the-claude-code-plugin">README</a> explains how to update, remove or fix it.</p>
+<h2>What Claude won't do</h2>
+<p>The plugin can't place trades, and it tells Claude never to promise profit, give signals or suggest a real trade. Claude can still make mistakes, so check what it says against the lessons. This is practice, not financial advice.</p>
+<p>This project is independent. It isn't made or endorsed by Anthropic.</p>`,
+  });
+}
+
 function privacyPage() {
   const title = "Privacy", description = "What Day Trading Gym and its Claude plugins store, and who can see it. No accounts, no ads, no tracking code.";
   return page({
-    url: "privacy.html", title: `${title} | Day Trading Gym`, description, up: "",
+    url: "privacy.html", title: `${title} | Day Trading Gym`, description, up: "", crumb: title,
     data: { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: `${SITE}privacy.html`, dateModified: UPDATED },
     body: `<h1>Privacy</h1>
 <p>Day Trading Gym has no accounts, no ads and no tracking code. I don't receive any information about you or your drills.</p>
@@ -233,10 +300,12 @@ Why: ${s.why}`).join("\n\n")}`).join("\n\n")}
 }
 
 function build() {
-  const urls = ["", "privacy.html", ...PAGES.map(([slug]) => `lessons/${slug}.html`)];
+  const urls = ["", "simulator.html", "claude.html", "privacy.html", ...PAGES.map(([slug]) => `lessons/${slug}.html`)];
   return {
     "index.html": homePage(),
     ...Object.fromEntries(LESSONS.map((l, i) => [`lessons/${PAGES[i][0]}.html`, lessonPage(l, i)])),
+    "simulator.html": simulatorPage(),
+    "claude.html": claudePage(),
     "privacy.html": privacyPage(),
     "plugins/day-trading-gym/skills/lesson/lessons.md": lessonText(),
     "plugins/day-trading-gym/LICENSE": fs.readFileSync(path.join(ROOT, "LICENSE"), "utf8"),
@@ -253,7 +322,8 @@ It teaches planning and risk. It doesn't promise profit: none of its three strat
 
 - [Start the course](${SITE}): runs in any modern browser
 - [Source code](${REPO}): MIT licence
-- Claude Code plugin: \`/plugin install trading-gym --marketplace Umair706/day-trading-gym\`
+- [Day trading simulator](${SITE}simulator.html): how the practice drills work
+- [Learn day trading with Claude](${SITE}claude.html): coaching from the app, or the Claude Code plugin
 
 ## Lessons
 

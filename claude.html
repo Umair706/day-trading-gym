@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn day trading with Claude | Day Trading Gym</title>
+<meta name="description" content="Two free ways to use Claude as your day trading practice coach: send your drills from the app, or install the Claude Code plugin from GitHub.">
+<link rel="canonical" href="https://umair706.github.io/day-trading-gym/claude.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Day Trading Gym">
+<meta property="og:title" content="Learn day trading with Claude | Day Trading Gym">
+<meta property="og:description" content="Two free ways to use Claude as your day trading practice coach: send your drills from the app, or install the Claude Code plugin from GitHub.">
+<meta property="og:url" content="https://umair706.github.io/day-trading-gym/claude.html">
+<meta property="og:image" content="https://umair706.github.io/day-trading-gym/docs/social.png">
+<meta property="og:image:alt" content="Day Trading Gym, a free day trading course with a practice chart">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="plugins/trading-gym/app/icon.png">
+<link rel="apple-touch-icon" href="plugins/trading-gym/app/icon.png">
+<link rel="stylesheet" href="plugins/trading-gym/app/style.css">
+<style>
+main { max-width: 720px; } header, footer { max-width: 720px; }
+.chart { max-width: 420px; } .chart svg { width: 100%; height: auto; }
+main li { margin-bottom: 6px; max-width: 62ch; } .path li { margin: 0; max-width: none; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--tint); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+details { margin: 0 0 12px; } h3 { font-size: 18px; margin: 20px 0 6px; }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Learn day trading with Claude","description":"Two free ways to use Claude as your day trading practice coach: send your drills from the app, or install the Claude Code plugin from GitHub.","url":"https://umair706.github.io/day-trading-gym/claude.html","isPartOf":{"@type":"Course","@id":"https://umair706.github.io/day-trading-gym/#course","name":"Day Trading Gym","url":"https://umair706.github.io/day-trading-gym/","description":"A free day trading course for beginners: 14 short lessons and practice drills on hidden past market days, with Claude as an optional coach.","provider":{"@type":"Person","name":"Umair706","url":"https://github.com/Umair706"},"isAccessibleForFree":true,"inLanguage":"en","educationalLevel":"Beginner","license":"https://opensource.org/license/mit","dateModified":"2026-12-29"},"dateModified":"2026-12-29"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Day Trading Gym","item":"https://umair706.github.io/day-trading-gym/"},{"@type":"ListItem","position":2,"name":"Learn day trading with Claude","item":"https://umair706.github.io/day-trading-gym/claude.html"}]}</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./">Day Trading Gym</a>
+  <nav aria-label="Main"><a href="plugins/trading-gym/app/index.html">Open the app</a><a href="simulator.html">Simulator</a><a href="claude.html">Claude</a><a href="https://github.com/Umair706/day-trading-gym">GitHub</a></nav>
+</header>
+<main>
+<h1>Learn day trading with Claude</h1>
+<p>Claude can look at your practice drills and pick the one habit to fix first. It's optional: the course and the simulator work without it.</p>
+<h2>The easy way: from the app</h2>
+<p>Play a few drills, open <a href="plugins/trading-gym/app/index.html#/progress">Progress</a> and tap <b>Open in Claude</b>. The message is written for you, and you can read it before you send it. You need a Claude account.</p>
+<h2>In Claude Code: install the plugin on your computer</h2>
+<p>With the plugin, Claude reads your drills by itself, opens the real chart of one, and can teach any lesson as a conversation. It isn't in Claude's plugin directory yet, so you install it from a copy of the repo. You need <a href="https://code.claude.com/docs/en/setup">Claude Code</a>, <a href="https://git-scm.com/downloads">Git</a> and <a href="https://www.python.org/downloads/">Python</a> 3.9 or newer.</p>
+<p>Open a terminal and run these one at a time:</p>
+<pre><code>git clone https://github.com/Umair706/day-trading-gym.git
+cd day-trading-gym
+claude plugin marketplace add ./
+claude plugin install trading-gym@day-trading-gym
+claude</code></pre>
+<p>The last line opens Claude Code. Then type:</p>
+<pre><code>/trading-gym:start</code></pre>
+<p>The gym opens in your browser. After a few drills, type <code>/trading-gym:coach</code> for feedback, or <code>/trading-gym:lesson 3</code> to have Claude teach lesson 3.</p>
+<p>Keep the day-trading-gym folder, because the plugin runs from it. The <a href="https://github.com/Umair706/day-trading-gym#set-up-the-claude-code-plugin">README</a> explains how to update, remove or fix it.</p>
+<h2>What Claude won't do</h2>
+<p>The plugin can't place trades, and it tells Claude never to promise profit, give signals or suggest a real trade. Claude can still make mistakes, so check what it says against the lessons. This is practice, not financial advice.</p>
+<p>This project is independent. It isn't made or endorsed by Anthropic.</p>
+</main>
+<footer>Practice only. No real money, no signals, not financial advice. Free and open source (MIT). Last updated <time datetime="2026-12-29">2026-12-29</time>. <a href="https://github.com/Umair706/day-trading-gym">Code and sources</a>. <a href="privacy.html">Privacy</a></footer>
+</body>
+</html>

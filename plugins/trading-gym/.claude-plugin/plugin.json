@@ -1,7 +1,7 @@
 {
   "name": "trading-gym",
   "displayName": "Day Trading Gym",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Learn day trading for free: 14 short beginner lessons and a trading simulator that replays hidden past market days in your browser, with Claude as your coach. No real money, no signals.",
   "author": { "name": "Umair706", "url": "https://github.com/Umair706" },
   "homepage": "https://umair706.github.io/day-trading-gym/",

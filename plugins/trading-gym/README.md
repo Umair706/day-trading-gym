@@ -2,11 +2,16 @@
 
 A free day trading course for beginners, with Claude as your coach. It opens in your browser and has 14 short lessons, practice drills on hidden past market days, and a strategy tester. There's no real money and there are no signals.
 
-Install it by pasting this inside Claude Code:
+Install it from a copy of the repo. In a terminal, run:
 
 ```
-/plugin install trading-gym --marketplace Umair706/day-trading-gym
+git clone https://github.com/Umair706/day-trading-gym.git
+cd day-trading-gym
+claude plugin marketplace add ./
+claude plugin install trading-gym@day-trading-gym
 ```
+
+Then open Claude Code with `claude`. Keep the folder, because the plugin runs from it. [Updating, removing and fixing problems](https://github.com/Umair706/day-trading-gym#set-up-the-claude-code-plugin)
 
 | Type this | What happens |
 |---|---|

@@ -6,7 +6,8 @@ It teaches planning and risk. It doesn't promise profit: none of its three strat
 
 - [Start the course](https://umair706.github.io/day-trading-gym/): runs in any modern browser
 - [Source code](https://github.com/Umair706/day-trading-gym): MIT licence
-- Claude Code plugin: `/plugin install trading-gym --marketplace Umair706/day-trading-gym`
+- [Day trading simulator](https://umair706.github.io/day-trading-gym/simulator.html): how the practice drills work
+- [Learn day trading with Claude](https://umair706.github.io/day-trading-gym/claude.html): coaching from the app, or the Claude Code plugin
 
 ## Lessons
 

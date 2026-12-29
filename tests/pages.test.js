@@ -18,7 +18,7 @@ test("every page has its own title and description, short enough to show in sear
     assert.ok(!seen.has(title) && !seen.has(about), `${name} repeats a title or description`);
     seen.add(title).add(about);
     assert.equal(text.match(/<h1>/g).length, 1, name);
-    JSON.parse(text.match(/ld\+json">(.*?)<\/script>/)[1]);
+    for (const m of text.matchAll(/ld\+json">(.*?)<\/script>/g)) JSON.parse(m[1]);
   }
 });
 

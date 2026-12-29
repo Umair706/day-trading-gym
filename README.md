@@ -2,11 +2,11 @@
 
 **I built a free AI day trading course after researching more than 10 paid trading courses.**
 
-Learn day trading by practising: 14 short lessons for beginners, and a trading simulator that replays real past market days.
+Learn day trading by practising: 14 short lessons for beginners, and a [free day trading simulator](https://umair706.github.io/day-trading-gym/simulator.html) that replays real past market days.
 
 ### [▶ Start in your browser](https://umair706.github.io/day-trading-gym/)
 
-Works on a phone or a computer. No sign-up, nothing to install, no real money.
+Works on a phone or a computer. No sign-up, nothing to install, no real money. Want Claude to coach you? [Set up the plugin](#set-up-the-claude-code-plugin).
 
 <img src="docs/demo.gif" width="320" alt="A drill: a hidden market day, a stop and target, then the result and the plan score">
 
@@ -55,11 +55,37 @@ Nothing here is financial advice.
 
 **The easy way:** open **Progress** in the app and tap **Open in Claude**. It writes the message for you, and you can read it before you send it.
 
-**In Claude Code:** the plugin opens the app and lets Claude read your drills directly. Paste this inside Claude Code:
+**In Claude Code:** the plugin lets Claude read your drills by itself and open the real chart of one. Set it up below.
+
+## Set up the Claude Code plugin
+
+The plugin isn't in Claude's plugin directory yet, so for now you install it from your own copy of this repo. It takes about 2 minutes.
+
+**You need** [Claude Code](https://code.claude.com/docs/en/setup), [Git](https://git-scm.com/downloads) and [Python](https://www.python.org/downloads/) 3.9 or newer.
+
+**1. Copy the repo to your computer.** Open a terminal in the folder where you want to keep it, then run:
 
 ```
-/plugin install trading-gym --marketplace Umair706/day-trading-gym
+git clone https://github.com/Umair706/day-trading-gym.git
+cd day-trading-gym
 ```
+
+No Git? Choose **Code**, then **Download ZIP** at the top of this page. Unzip it and open a terminal in that folder.
+
+**2. Install the plugin from that folder:**
+
+```
+claude plugin marketplace add ./
+claude plugin install trading-gym@day-trading-gym
+```
+
+**3. Start it.** Run `claude` to open Claude Code, then type:
+
+```
+/trading-gym:start
+```
+
+The gym opens in your browser. These are all the commands:
 
 | Type this | What happens |
 |---|---|
@@ -67,13 +93,22 @@ Nothing here is financial advice.
 | `/trading-gym:coach` | Claude reviews your drills and picks one habit to fix |
 | `/trading-gym:lesson 3` | Claude teaches a lesson as a conversation, in your language |
 
+**Keep the folder.** The plugin runs from it, so it stops working if you move or delete it.
+
+- **To update:** run `git pull` in the folder, then restart Claude Code.
+- **To try it without installing:** run `claude --plugin-dir ./plugins/trading-gym` in the folder.
+- **To run the gym without Claude:** run `python3 plugins/trading-gym/gym.py start` in the folder.
+- **To remove it:** run `claude plugin uninstall trading-gym@day-trading-gym`, then `claude plugin marketplace remove day-trading-gym`. Then you can delete the folder. Your progress stays in `.trading-gym` in your home folder until you delete that too.
+
 <details>
 <summary><b>Something went wrong?</b></summary>
 
-- **"Plugin not found in any configured marketplace":** paste the whole line above, including `--marketplace` and what follows.
-- **The install line isn't accepted:** run `claude update` in your terminal, then try again.
+- **`claude` or `git` isn't found:** install it from the links above, then open a new terminal.
+- **"Marketplace file not found", or a similar error:** you're probably in the wrong folder. Run `cd day-trading-gym` first. The folder should contain `README.md` and `plugins`.
+- **"Plugin not found":** run both lines in step 2, in that order.
 - **The commands don't appear:** type `/reload-plugins`, or restart Claude Code.
-- **No Python:** the plugin needs [Python](https://www.python.org/downloads/) 3.9 or newer. The browser version doesn't need it.
+- **You moved the folder:** remove the plugin as above, then do step 2 again from the new place.
+- **`python3` isn't found on Windows:** the gym can still open with `python`, but Claude's safety checks need `python3`. Installing Python from the Microsoft Store adds it.
 - **Prices don't load:** your network or a blocker may be stopping `data.binance.vision`.
 
 </details>
